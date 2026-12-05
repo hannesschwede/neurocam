@@ -1,18 +1,20 @@
-export function Field({
+interface NumberFieldProps {
+  label: string;
+  value: number;
+  onChange: (value: number) => void;
+  unit: string;
+  step?: number;
+  min?: number;
+}
+
+export function NumberField({
   label,
   value,
   onChange,
   unit,
   step = 1,
   min = 0.01,
-}: {
-  label: string;
-  value: number;
-  onChange: (v: number) => void;
-  unit: string;
-  step?: number;
-  min?: number;
-}) {
+}: NumberFieldProps) {
   return (
     <label className="field">
       <span>{label}</span>
@@ -23,10 +25,8 @@ export function Field({
           inputMode="decimal"
           min={min}
           step={step}
-          value={Number.isFinite(value) ? value : ""}
-          onChange={(e) =>
-            onChange(e.target.value === "" ? NaN : Number(e.target.value))
-          }
+          value={Number.isFinite(value) ? value : ''}
+          onChange={(e) => onChange(e.target.value === '' ? Number.NaN : Number(e.target.value))}
         />
         <span>{unit}</span>
       </div>

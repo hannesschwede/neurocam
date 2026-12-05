@@ -1,20 +1,20 @@
-import { defineConfig } from "vite";
-import react from "@vitejs/plugin-react";
+import { defineConfig } from 'vitest/config';
+import react from '@vitejs/plugin-react';
+
 export default defineConfig({
   plugins: [react()],
   build: {
-    rolldownOptions: {
+    target: 'es2022',
+    rollupOptions: {
       output: {
-        codeSplitting: {
-          groups: [
-            {
-              name: "three",
-              test: /node_modules\/(three|@react-three|three-stdlib)/,
-              maxSize: 450000,
-            },
-          ],
+        manualChunks: {
+          three: ['three', '@react-three/fiber', '@react-three/drei'],
         },
       },
     },
+  },
+  test: {
+    environment: 'node',
+    include: ['src/**/*.test.ts'],
   },
 });
